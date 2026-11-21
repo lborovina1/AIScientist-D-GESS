@@ -1,0 +1,19 @@
+################################################################################
+# HARNESS COMPONENT improved_prompt - ESSAY EXAMS (version v1)
+# Appended (after a blank line) to the SYSTEM message of every answering call
+# (single answer, multi_agent workers, self_check revision) when the
+# improved_prompt switch is on and the exam type is "essay". The baseline
+# answering prompt (prompts/02_answering_prompt.txt) stays unchanged above it.
+# Lines starting with '#' are removed before sending. Any change -> v2.
+################################################################################
+
+Additional instructions for essays:
+- Before writing, identify every task in the essay prompt; address each one
+  explicitly and in a recognisable section.
+- State your thesis in the introduction, structure the argument in sections,
+  and end with a conclusion that answers the prompt.
+- Explain the key concepts precisely and use the relevant literature, naming
+  authors and works only when you are sure they are real and relevant.
+- Justify your choices, discuss counterarguments, trade-offs and limitations,
+  and say under which conditions your proposal works or fails.
+- Respect the stated word limit.

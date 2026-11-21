@@ -1,0 +1,29 @@
+{
+  "harness_version": "multi_agent_v1",
+  "label": "Multi-agent (coordinator + one worker per question)",
+  "description": "Components are controlled by the switches below. Course context supplies full cleaned text; multi-agent uses a coordinator and question workers.",
+  "components": {
+    "improved_prompt": false,
+    "multi_agent": true,
+    "self_check": false,
+    "retrieval": false
+  },
+  "settings": {
+    "max_tokens": 16384
+  },
+  "prompts": {
+    "answer_system": {
+      "file": "prompts/02_answering_prompt.txt",
+      "sha256": "d317829814356123a40a26bdd414dc190930589010f488b5ecb871329644f18f"
+    },
+    "multi_agent_coordinator": {
+      "file": "prompts/harness/multi_agent_coordinator.txt",
+      "sha256": "a92788645ce513b17811b626a2e5bae8a0d62675687484deff1e6441e8d0cec6"
+    },
+    "multi_agent_worker": {
+      "file": "prompts/harness/multi_agent_worker.txt",
+      "sha256": "9481e6d6caedea9b60041fbd394c6a5cba5a41f959a4c29e555d60f412ea3ab9"
+    }
+  },
+  "exam_types": {}
+}

@@ -1,0 +1,21 @@
+{
+  "harness_version": "baseline_v1",
+  "label": "Baseline (single answer, no components)",
+  "description": "Components are controlled by the switches below. Course context supplies full cleaned text; multi-agent uses a coordinator and question workers.",
+  "components": {
+    "improved_prompt": false,
+    "multi_agent": false,
+    "self_check": false,
+    "retrieval": false
+  },
+  "settings": {
+    "max_tokens": 8192
+  },
+  "prompts": {
+    "answer_system": {
+      "file": "prompts/02_answering_prompt.txt",
+      "sha256": "d317829814356123a40a26bdd414dc190930589010f488b5ecb871329644f18f"
+    }
+  },
+  "exam_types": {}
+}

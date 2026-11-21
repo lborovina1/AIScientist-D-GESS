@@ -1,0 +1,33 @@
+{
+  "harness_version": "improved_prompt_v1",
+  "label": "Improved prompt (exam-type instructions)",
+  "description": "Components are controlled by the switches below. Course context supplies full cleaned text; multi-agent uses a coordinator and question workers.",
+  "components": {
+    "improved_prompt": true,
+    "multi_agent": false,
+    "self_check": false,
+    "retrieval": false
+  },
+  "settings": {
+    "max_tokens": 16384
+  },
+  "prompts": {
+    "answer_system": {
+      "file": "prompts/02_answering_prompt.txt",
+      "sha256": "d317829814356123a40a26bdd414dc190930589010f488b5ecb871329644f18f"
+    },
+    "improved_prompt_law": {
+      "file": "prompts/harness/improved_prompt_law.txt",
+      "sha256": "991d7534595fb04a37fdeb6d884000a77bcb54a463aeff8166a5e6935d5d180e"
+    },
+    "improved_prompt_essay": {
+      "file": "prompts/harness/improved_prompt_essay.txt",
+      "sha256": "08c775025ea722e3df9d212b55c2d072c3e1f6406d73667669ae51620da9c6fb"
+    },
+    "improved_prompt_analysis": {
+      "file": "prompts/harness/improved_prompt_analysis.txt",
+      "sha256": "2b36d11df2390dfb74bbe8a19eb32106bd8eb97bba233393e9f69c160edbf727"
+    }
+  },
+  "exam_types": {}
+}

@@ -1,0 +1,75 @@
+################################################################################
+# PROMPT 3 - GRADING, USER MESSAGE TEMPLATE (version p3v2)
+# Filled once per (answer, exam question) by grade_answers.py and sent as the
+# USER message; the instructions are in 03_grading_system.txt (SYSTEM message).
+# p3v2 (2026-10-30): one request per question. Everything shared by all
+# questions of one answer comes first (course, notes, exam, supporting
+# material, reference solution, answer), so the server can reuse its prompt
+# cache; only the question to grade and its rubric come last.
+# Filling rules:
+# - Remove the '#' lines from this TEMPLATE before filling (answers may
+#   contain markdown '#' headings, which must stay).
+# - Fill all placeholders in one pass, so inserted text (e.g. an answer that
+#   contains '{{...}}') is never treated as a placeholder; every placeholder
+#   of this template must be filled.
+# Placeholders:
+#   {{COURSE_NAME}}          exam_profile.json "exam_title"
+#   {{GRADING_NOTES}}        exam_profile.json "grading_notes"
+#   {{QUESTIONS}}            Inputs/questions.txt, verbatim
+#   {{SUPPORTING_MATERIAL}}  "" if the exam has no supporting_material.txt;
+#                            otherwise the whole block
+#                            "<supporting_material>\n" + file text
+#                            + "\n</supporting_material>\n\n".
+#                            Figures (if sent) are inserted by the code as
+#                            image parts directly after this block.
+#   {{REFERENCE_SOLUTION}}   Inputs/reference_solution.txt, verbatim (whole
+#                            exam; the grader uses the part for this question)
+#   {{ANSWER}}               answer.txt, raw and unchanged (whole exam)
+#   {{QUESTION_ID}}          exam_profile.json questions[].part_id
+#   {{QUESTION_TEXT}}        exam_profile.json questions[].question_text
+#   {{RUBRIC}}               JSON list of this question's rubric.json items
+#                            (same part_id), each with only rubric_item,
+#                            rubric_name, max_points, allowed_points,
+#                            description, levels, accepted_alternatives,
+#                            common_errors, notes (+ correct_option,
+#                            correct_answer for MC)
+#   {{CRITERIA_LIST}}        one line per item of this question, in rubric
+#                            order: rubric_item | rubric_name | max_points
+# Never include: the answering model, its input condition, review_flags,
+# review_guidance, difficulty_level, course_specific.
+# Any change to this file requires a new prompt version (p3v3).
+################################################################################
+
+Course: {{COURSE_NAME}}
+
+<grading_notes>
+{{GRADING_NOTES}}
+</grading_notes>
+
+<exam_questions>
+{{QUESTIONS}}
+</exam_questions>
+
+{{SUPPORTING_MATERIAL}}<reference_solution>
+{{REFERENCE_SOLUTION}}
+</reference_solution>
+
+<answer>
+{{ANSWER}}
+</answer>
+
+<question_to_grade>
+ID: {{QUESTION_ID}}
+{{QUESTION_TEXT}}
+</question_to_grade>
+
+<rubric>
+{{RUBRIC}}
+</rubric>
+
+<criteria_list>
+{{CRITERIA_LIST}}
+</criteria_list>
+
+Grade the answer above on the question to grade only, on every criterion in
+the criteria list, in order. Return only the JSON object.

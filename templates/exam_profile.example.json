@@ -1,0 +1,11 @@
+{
+  "exam_id": "LOCAL_EXAM",
+  "exam_title": "Local course name",
+  "exam_language": "English",
+  "exam_type": "law",
+  "split": "development",
+  "total_points": 0,
+  "questions": [],
+  "grading_notes": "",
+  "images": []
+}

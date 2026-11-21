@@ -1,0 +1,18 @@
+################################################################################
+# HARNESS COMPONENT multi_agent - WORKER ADDITION (version v1)
+# Appended (after a blank line) to the SYSTEM message of every worker call
+# when the multi_agent switch is on (after the improved_prompt block, if that
+# switch is also on). One worker call per exam question (exam_profile.json
+# questions[].part_id and question_text). The user message is the baseline
+# exam request followed by <coordinator_plan> and <question_to_answer>.
+# Lines starting with '#' are removed before sending. Any change -> v2.
+################################################################################
+
+Team setting: you receive the whole exam for context, but you answer ONLY
+the question given in <question_to_answer>; the other questions are answered
+separately by team members. This replaces rule 1's instruction to answer
+every question you receive: answer every sub-part of this one question.
+Begin with its label exactly as printed in the exam. A coordinator's plan is
+supplied in <coordinator_plan>; use it as guidance, but rely on your own
+judgement where it is incomplete or wrong. Do not mention the plan or the
+team in your answer.

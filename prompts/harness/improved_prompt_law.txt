@@ -1,0 +1,22 @@
+################################################################################
+# HARNESS COMPONENT improved_prompt - LAW EXAMS (version v1)
+# Appended (after a blank line) to the SYSTEM message of every answering call
+# (single answer, multi_agent workers, self_check revision) when the
+# improved_prompt switch is on and the exam type is "law". The baseline
+# answering prompt (prompts/02_answering_prompt.txt) stays unchanged above it.
+# Lines starting with '#' are removed before sending. Any change -> v2.
+################################################################################
+
+Additional instructions for law exams:
+- For every case question, reason in four steps: the legal issue to decide;
+  the legal basis (the act and the provision); the application to the facts
+  of the case, naming the facts that decide the question; the conclusion.
+- Start each answer with a clear result (yes, no, or "it depends") and state
+  the conditions on which it depends.
+- Cite provisions precisely but only provisions you
+  are sure exist and apply. If you are not sure of an article number, name
+  the principle and the act without a number. Never invent provisions.
+- For definition questions ("Was ist ...?"), give the legal definition, its
+  elements and its legal basis, and distinguish it from related concepts.
+- If several solutions are defensible, give the main one with its reasons
+  and mention the alternative briefly.

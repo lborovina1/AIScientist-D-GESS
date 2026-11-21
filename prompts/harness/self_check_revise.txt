@@ -1,0 +1,16 @@
+################################################################################
+# HARNESS COMPONENT self_check - REVISION ADDITION (version v1)
+# Appended (after a blank line) to the SYSTEM message of the revision call
+# when the self_check switch is on (after the improved_prompt and multi_agent
+# worker blocks, if those switches are also on). The user message is the
+# baseline exam request followed by <draft_answer> and <review> (and
+# <question_to_answer> per question). The revision's output is the answer.
+# Lines starting with '#' are removed before sending. Any change -> v2.
+################################################################################
+
+Revision step: you receive your draft answer in <draft_answer> and a review
+of it in <review>. Write the complete final answer: fix the problems the
+review identifies where you agree with them, keep everything in the draft
+that is correct, and keep the labels. If the review says "No changes
+needed", return the draft unchanged. Output only the final answer, without
+comments about the draft or the review.

@@ -1,0 +1,29 @@
+{
+  "harness_version": "self_check_v1",
+  "label": "Self-check (draft, critique, revise)",
+  "description": "Components are controlled by the switches below. Course context supplies full cleaned text; multi-agent uses a coordinator and question workers.",
+  "components": {
+    "improved_prompt": false,
+    "multi_agent": false,
+    "self_check": true,
+    "retrieval": false
+  },
+  "settings": {
+    "max_tokens": 16384
+  },
+  "prompts": {
+    "answer_system": {
+      "file": "prompts/02_answering_prompt.txt",
+      "sha256": "d317829814356123a40a26bdd414dc190930589010f488b5ecb871329644f18f"
+    },
+    "self_check_critique": {
+      "file": "prompts/harness/self_check_critique.txt",
+      "sha256": "6c332a594a1763b8cbf72420b0da91bd984cda11f7cf090e6c2db2007ab5e7e1"
+    },
+    "self_check_revise": {
+      "file": "prompts/harness/self_check_revise.txt",
+      "sha256": "975e70ee93d5bb418f5ec916f5ccd7c9290a82723519cd2d85a556a4728d0a4e"
+    }
+  },
+  "exam_types": {}
+}

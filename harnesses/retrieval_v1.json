@@ -1,0 +1,31 @@
+{
+  "harness_version": "retrieval_v1",
+  "label": "Retrieval (whole course script in the request)",
+  "description": "Components are controlled by the switches below. Course context supplies full cleaned text; multi-agent uses a coordinator and question workers.",
+  "components": {
+    "improved_prompt": false,
+    "multi_agent": false,
+    "self_check": false,
+    "retrieval": true
+  },
+  "settings": {
+    "max_tokens": 16384
+  },
+  "prompts": {
+    "answer_system": {
+      "file": "prompts/02_answering_prompt.txt",
+      "sha256": "d317829814356123a40a26bdd414dc190930589010f488b5ecb871329644f18f"
+    },
+    "retrieval_full_script": {
+      "file": "prompts/harness/retrieval_full_script.txt",
+      "sha256": "24dc340a9552023c94c9afd34fa6db73ed2f98af2e8aa9074a0b1a27d1839c19"
+    }
+  },
+  "exam_types": {},
+  "retrieval": {
+    "manifest_sha256": null,
+    "context_windows": {
+      "RCP-AIaaS/mistralai/Mistral-Small-3.2-24B-Instruct-2506": 131072
+    }
+  }
+}

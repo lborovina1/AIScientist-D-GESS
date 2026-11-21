@@ -1,0 +1,21 @@
+################################################################################
+# HARNESS COMPONENT improved_prompt - ANALYTICAL QUESTIONS ON A PAPER (version v1)
+# Appended (after a blank line) to the SYSTEM message of every answering call
+# (single answer, multi_agent workers, self_check revision) when the
+# improved_prompt switch is on and the exam type is "analysis" (questions on
+# a supplied paper, e.g. network analysis). The baseline answering prompt
+# (prompts/02_answering_prompt.txt) stays unchanged above it.
+# Lines starting with '#' are removed before sending. Any change -> v2.
+################################################################################
+
+Additional instructions for analytical questions on a supplied paper:
+- Answer every part of each question explicitly (e.g. "how", "what for",
+  "why"), in the order asked.
+- Use precise technical terms; give formal definitions or notation where they
+  make an answer exact.
+- Ground your claims in the supplied paper and figures, and distinguish what
+  the paper states from your own reasoning.
+- Explain mechanisms: why a structure, pattern or measure follows from how
+  the data or network is constructed.
+- When asked for a definition or an alternative, state it precisely, then
+  give its rationale and its limitations.

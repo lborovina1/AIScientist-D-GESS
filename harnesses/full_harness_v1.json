@@ -1,0 +1,59 @@
+{
+  "harness_version": "full_harness_v1",
+  "label": "Full harness (all four components)",
+  "description": "Components are controlled by the switches below. Course context supplies full cleaned text; multi-agent uses a coordinator and question workers.",
+  "components": {
+    "improved_prompt": true,
+    "multi_agent": true,
+    "self_check": true,
+    "retrieval": true
+  },
+  "settings": {
+    "max_tokens": 16384
+  },
+  "prompts": {
+    "answer_system": {
+      "file": "prompts/02_answering_prompt.txt",
+      "sha256": "d317829814356123a40a26bdd414dc190930589010f488b5ecb871329644f18f"
+    },
+    "improved_prompt_law": {
+      "file": "prompts/harness/improved_prompt_law.txt",
+      "sha256": "991d7534595fb04a37fdeb6d884000a77bcb54a463aeff8166a5e6935d5d180e"
+    },
+    "improved_prompt_essay": {
+      "file": "prompts/harness/improved_prompt_essay.txt",
+      "sha256": "08c775025ea722e3df9d212b55c2d072c3e1f6406d73667669ae51620da9c6fb"
+    },
+    "improved_prompt_analysis": {
+      "file": "prompts/harness/improved_prompt_analysis.txt",
+      "sha256": "2b36d11df2390dfb74bbe8a19eb32106bd8eb97bba233393e9f69c160edbf727"
+    },
+    "multi_agent_coordinator": {
+      "file": "prompts/harness/multi_agent_coordinator.txt",
+      "sha256": "a92788645ce513b17811b626a2e5bae8a0d62675687484deff1e6441e8d0cec6"
+    },
+    "multi_agent_worker": {
+      "file": "prompts/harness/multi_agent_worker.txt",
+      "sha256": "9481e6d6caedea9b60041fbd394c6a5cba5a41f959a4c29e555d60f412ea3ab9"
+    },
+    "self_check_critique": {
+      "file": "prompts/harness/self_check_critique.txt",
+      "sha256": "6c332a594a1763b8cbf72420b0da91bd984cda11f7cf090e6c2db2007ab5e7e1"
+    },
+    "self_check_revise": {
+      "file": "prompts/harness/self_check_revise.txt",
+      "sha256": "975e70ee93d5bb418f5ec916f5ccd7c9290a82723519cd2d85a556a4728d0a4e"
+    },
+    "retrieval_full_script": {
+      "file": "prompts/harness/retrieval_full_script.txt",
+      "sha256": "24dc340a9552023c94c9afd34fa6db73ed2f98af2e8aa9074a0b1a27d1839c19"
+    }
+  },
+  "exam_types": {},
+  "retrieval": {
+    "manifest_sha256": null,
+    "context_windows": {
+      "RCP-AIaaS/mistralai/Mistral-Small-3.2-24B-Instruct-2506": 131072
+    }
+  }
+}

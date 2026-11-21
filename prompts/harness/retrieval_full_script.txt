@@ -1,0 +1,19 @@
+################################################################################
+# HARNESS COMPONENT retrieval - INTRODUCTION OF THE WHOLE COURSE SCRIPT (v1)
+# Used when the retrieval switch is on: the first lines of the
+# <course_script> block that course_scripts.script_block() appends to the
+# USER message (after the baseline exam request, before any other component
+# block), followed by the whole main text of the exam's course script with
+# [PDF PAGE n] markers. Exams without a course script get no block (the
+# request is then identical to baseline_v1). The system message is not
+# changed by this component.
+# Placeholder: {{SOURCE}} (author, title and version of the course script).
+# Lines starting with '#' are removed before sending. Any change -> v2.
+################################################################################
+
+Below is the course script ({{SOURCE}}), as students had it during the
+course: its whole main text (tables of contents, abbreviation and literature
+lists omitted); [PDF PAGE n] marks where each page begins. The script reflects
+the law and literature at the time of the course. Use it where it helps, for
+example for definitions, principles and the exact legal provisions; rely on
+your own knowledge where it does not. Answer every question as instructed.
