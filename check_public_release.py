@@ -5,7 +5,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parent
 PRIVATE = {'data', 'workspaces', 'held_out', 'course_scripts', 'rubric_versions',
-           'experiments', 'runs', 'results', 'private', 'local', 'backups'}
+           'experiments', 'runs', 'results', 'reports', 'private', 'local', 'backups'}
 BINARY = {'.pdf', '.png', '.jpg', '.jpeg', '.svg', '.docx', '.pptx', '.csv',
           '.tsv', '.jsonl', '.xml', '.zip', '.tar', '.gz', '.log', '.pyc'}
 

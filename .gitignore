@@ -61,3 +61,6 @@ htmlcov/
 dist/
 build/
 *.egg-info/
+
+# Reports contain private benchmark material
+/reports/

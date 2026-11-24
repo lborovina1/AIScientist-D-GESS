@@ -62,8 +62,9 @@ are assigned per criterion. Invalid or incomplete grades remain missing, not zer
 
 Use `--models` to select solver names, `--resume RUN_ID` to resume a solver run,
 and `--resume` on the grading command to fill missing grades. Keep model IDs,
-prompts and rubric versions fixed for comparisons. The public code contains no
-historical Kimi 2.7 grading records or migration scripts.
+prompts and rubric versions fixed for comparisons. The final workflow uses Kimi-K3.1-Pro for grading and the fixed, reviewed
+rubrics. Store only one consistently selected set of accepted answers in the
+tables used for the report; preserve rejected attempts privately for audit.
 
 For course context, put PDFs in `course_scripts/pdf/` and create a private
 `course_scripts/sources.json` based on the empty template. Each source has `id`,
@@ -90,15 +91,19 @@ rubrics and register them:
 ```bash
 python register_workspace.py --exam held_out/local_validation --split held_out \
   --version held_out_rubric_v1
-python held_out_experiment.py plan --experiment validation_v1 \
-  --exam local_validation --harness baseline_v1 full_harness_v1
-python held_out_experiment.py check --experiment validation_v1
-python held_out_experiment.py solve --experiment validation_v1
-python held_out_experiment.py grade --experiment validation_v1
-python held_out_experiment.py report --experiment validation_v1
+python held_out_experiment.py plan --experiment final_validation \
+  --exam local_validation --harness baseline_v1 improved_prompt_v1 multi_agent_v1 \
+  self_check_v1 retrieval_v1 full_harness_v1 full_minus_improved_prompt_v1 \
+  full_minus_multi_agent_v1 full_minus_self_check_v1 full_minus_retrieval_v1
+python held_out_experiment.py check --experiment final_validation
+python held_out_experiment.py solve --experiment final_validation
+python held_out_experiment.py grade --experiment final_validation
+python held_out_experiment.py report --experiment final_validation
 ```
 
-Choose harnesses before looking at held-out scores. Planning records hashes;
+For a new confirmatory study, choose harnesses before looking at held-out scores.
+The project's full held-out comparison was an exploratory extension; see
+[METHODOLOGY.md](METHODOLOGY.md). Planning records hashes;
 grading seals solver outputs. Resume the same commands after failures. N/A cases
 from context-window limits remain excluded rather than receiving zero. The
 report uses the current plotting code and writes only to ignored `results/`.
@@ -109,3 +114,13 @@ Scores are percentages of rubric points, with exams weighted equally. Bootstrap
 intervals resample rubric criteria; they do not measure variation across repeated
 model calls or prove grading accuracy. Review a sample of grades manually and
 report differences in image access, missing course material and context limits.
+
+## 6. Build the report comparison
+
+Use final accepted answer records and one grading model throughout each comparison.
+Do not merge scores from different judges or choose retries by their grades.
+Keep final table exports in the local layout shown in the root README. Run
+`plot_report_figures.py` for the paired development/held-out comparison, or use
+`plot_results.py --tables <tables> --out <figures>` and
+`export_slide_charts.py --tables <tables> --out <figures>` for the other charts.
+No plotting command makes model API calls.

@@ -1,6 +1,10 @@
 # AI Scientist: ETH D-GESS benchmark and harnesses
 
-This project evaluates how language models answer questions in the humanities,
+This repository documents the final workflow used for the D-GESS project report.
+It contains reusable code and prompts, without private experiment artifacts or
+historical study folders.
+
+The project evaluates how language models answer questions in the humanities,
 social sciences and law, and whether additional inference steps improve their
 answers. It was developed for the ETH AI Scientist project in D-GESS.
 
@@ -17,6 +21,8 @@ run individually, together, or with one component removed. The context component
 supplies the entire cleaned course text; it does not retrieve selected passages.
 The baseline uses one answering call per model and exam. Question workers are
 used by the multi-agent component. Grading uses one call per question.
+The final protocol, including output-validity review and modality differences,
+is described in [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 
 ## Setup
 
@@ -59,9 +65,25 @@ python build_results_table.py
 python plot_results.py
 ```
 
+The final grader is `RCP-AIaaS/moonshotai/Kimi-K3.1-Pro`, using the
+`03_grading_system.txt` and `03_grading_user.txt` prompts. Final rubrics were
+generated with `CSCS-Inference/moonshotai/Kimi-K2.7-Code`. Model availability
+can change; the two model roles are deliberately separate.
+
 All commands above operate on private, git-ignored folders. `--check` makes no
 model calls. A held-out experiment has a separate freeze/solve/grade workflow so
 that its inputs and configuration cannot be changed after inspecting scores.
+
+For the report comparison, arrange the accepted final tables under an ignored
+local folder and run:
+
+```bash
+python plot_report_figures.py --tables-root results/final --out results/report_figures
+```
+
+The input layout is `results/final/development/tables/` and
+`results/final/held_out/tables/`, each containing `scores.csv` and `criteria.csv`.
+This is a publication layout for local tables, not a stored history of runs.
 
 ## Layout
 
@@ -76,6 +98,7 @@ that its inputs and configuration cannot be changed after inspecting scores.
 | `held_out_experiment.py` | Local frozen held-out experiment orchestration |
 | `course_scripts.py` | PDF text extraction, cleaning and course-context loading |
 | `build_results_table.py`, `plot_results.py`, `export_slide_charts.py` | Local tables and figures |
+| `plot_report_figures.py` | Report comparison of all harnesses on both splits |
 | `grading_toolkit/` | Upstream validation code and configuration template |
 | `tests/` | Offline tests using invented inputs and mocked model responses |
 
