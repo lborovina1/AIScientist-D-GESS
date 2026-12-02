@@ -120,7 +120,8 @@ report differences in image access, missing course material and context limits.
 Use final accepted answer records and one grading model throughout each comparison.
 Do not merge scores from different judges or choose retries by their grades.
 Keep final table exports in the local layout shown in the root README. Run
-`plot_report_figures.py` for the paired development/held-out comparison, or use
+`plot_report_figures.py` for the two report figures (all harnesses on both splits,
+and each model's baseline against the strongest harness), or use
 `plot_results.py --tables <tables> --out <figures>` and
 `export_slide_charts.py --tables <tables> --out <figures>` for the other charts.
 No plotting command makes model API calls.

@@ -74,7 +74,7 @@ All commands above operate on private, git-ignored folders. `--check` makes no
 model calls. A held-out experiment has a separate freeze/solve/grade workflow so
 that its inputs and configuration cannot be changed after inspecting scores.
 
-For the report comparison, arrange the accepted final tables under an ignored
+For the report figures, arrange the accepted final tables under an ignored
 local folder and run:
 
 ```bash
@@ -84,6 +84,10 @@ python plot_report_figures.py --tables-root results/final --out results/report_f
 The input layout is `results/final/development/tables/` and
 `results/final/held_out/tables/`, each containing `scores.csv` and `criteria.csv`.
 This is a publication layout for local tables, not a stored history of runs.
+The script writes `harness_comparison` (every configuration on both splits) and
+`model_baseline_vs_best` (each model's baseline and strongest-harness score) as
+PDF and PNG, drawn at their printed width; `--copy-to <folder>` also copies the
+PDFs, for example into the report's `figures/` folder.
 
 ## Layout
 
@@ -98,7 +102,7 @@ This is a publication layout for local tables, not a stored history of runs.
 | `held_out_experiment.py` | Local frozen held-out experiment orchestration |
 | `course_scripts.py` | PDF text extraction, cleaning and course-context loading |
 | `build_results_table.py`, `plot_results.py`, `export_slide_charts.py` | Local tables and figures |
-| `plot_report_figures.py` | Report comparison of all harnesses on both splits |
+| `plot_report_figures.py` | Report figures: all harnesses on both splits, and baseline vs strongest harness per model |
 | `grading_toolkit/` | Upstream validation code and configuration template |
 | `tests/` | Offline tests using invented inputs and mocked model responses |
 
